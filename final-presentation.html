@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Foundations — Taylor Anderson</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+:root{
+  --concrete:#E3E4E0;
+  --slab:#D3D5D0;
+  --ink:#1B2127;
+  --rebar:#5E656C;
+  --survey:#1F4E79;
+  --hivis:#FFC20E;
+  --white:#FBFBFA;
+  --rule:rgba(27,33,39,.18);
+  --font:'Archivo Variable','Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--concrete);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;font-variation-settings:'wdth' 100;-webkit-font-smoothing:antialiased}
+a{color:var(--survey)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--survey);outline-offset:3px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* type scale */
+.display{font-weight:900;font-variation-settings:'wdth' 125;font-size:clamp(46px,7.4vw,108px);line-height:.9;letter-spacing:-.03em;margin:0}
+.h2{font-weight:850;font-variation-settings:'wdth' 118;font-size:clamp(34px,4.6vw,60px);line-height:.98;letter-spacing:-.02em;margin:0 0 .4em}
+.h3{font-weight:750;font-variation-settings:'wdth' 108;font-size:21px;line-height:1.2;margin:0 0 .5em}
+.small{font-size:14px;color:var(--rebar)}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.45;max-width:36em}
+.measure{max-width:38em}
+.num{font-variant-numeric:tabular-nums}
+
+/* top strip */
+.strip{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 40px;border-bottom:1px solid var(--rule);font-size:14px;max-width:1240px;margin:0 auto}
+.strip a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:end}
+.hero .lead{margin-top:28px}
+.byline{margin-top:28px;font-size:15px;color:var(--rebar)}
+.byline strong{color:var(--ink)}
+
+/* the daily log — the one loud moment */
+.log{background:var(--white);border-radius:6px;box-shadow:0 1px 0 var(--rule),0 24px 48px -24px rgba(27,33,39,.35);padding:22px 22px 18px;position:relative}
+.log-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.log-head b{font-variation-settings:'wdth' 115;font-weight:850;font-size:18px}
+.log-count{font-weight:850;font-variation-settings:'wdth' 125;font-size:24px;line-height:1;white-space:nowrap}
+.log-head b{white-space:nowrap}
+.log ol{list-style:none;margin:0;padding:0}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:15px;overflow:hidden;max-height:40px;transition:max-height .5s ease .9s,padding .5s ease .9s,opacity .4s ease .9s,color .3s ease}
+.log li span:first-child{white-space:nowrap}
+.log li span:last-child{flex:1;max-width:45%;border-bottom:1px solid var(--slab)}
+.log li.cut{color:var(--rebar);text-decoration:line-through;text-decoration-color:var(--ink);text-decoration-thickness:2px}
+.log.done li.cut{max-height:0;padding:0;opacity:0;border-width:0}
+.log li.keep{font-weight:700}
+.log.done li.keep span:last-child{border-bottom:2px solid var(--hivis)}
+.log-foot{margin-top:12px;font-size:13px;color:var(--rebar);display:flex;justify-content:space-between;gap:12px}
+.replay{font:inherit;font-size:13px;font-weight:700;background:none;border:0;padding:0;color:var(--survey);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:72px}
+.link{padding:22px 24px 6px 0;position:relative}
+.link + .link{padding-left:24px;border-left:1px solid var(--rule)}
+.link .k{font-size:14px;color:var(--rebar);margin-bottom:6px}
+.link .v{font-weight:900;font-variation-settings:'wdth' 120;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.02em}
+.link .v s{color:var(--rebar);font-weight:600;text-decoration-thickness:2px}
+.link p{margin:10px 0 0;font-size:15px;max-width:22em}
+
+/* layout for modules */
+.module{border-top:1px solid var(--rule);padding:96px 0}
+.mod-grid{display:grid;grid-template-columns:180px 1fr;gap:40px}
+.mod-tag{position:sticky;top:24px;align-self:start}
+.mod-tag .n{font-weight:900;font-variation-settings:'wdth' 125;font-size:64px;line-height:.9;color:var(--survey)}
+.mod-tag .t{font-size:14px;color:var(--rebar);margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.cols p{font-size:16px}
+
+/* strikethrough language for hard nos */
+.no{margin-top:48px;border-top:2px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.no-what{font-weight:850;font-variation-settings:'wdth' 115;font-size:clamp(24px,2.6vw,34px);line-height:1.1;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--hivis);margin:0}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:20px;margin-top:40px}
+.lane{border-radius:6px;padding:22px}
+.lane.now{background:var(--ink);color:var(--white)}
+.lane.now .small{color:#A9B0B6}
+.lane.next{border:2px solid var(--ink)}
+.lane.later{border:2px dashed var(--rebar);color:#3A4148}
+.lane h3{font-weight:900;font-variation-settings:'wdth' 125;font-size:34px;margin:0;line-height:1}
+.lane .small{margin:4px 0 18px}
+.lane ul{list-style:none;margin:0;padding:0}
+.lane li{padding:12px 0;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:15px}
+.lane li b{display:block;font-size:16px;margin-bottom:3px}
+.lane.now li b{color:var(--hivis)}
+.nos{margin-top:56px}
+.nos-row{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;padding:20px 0;border-top:1px solid var(--rule)}
+.nos-row h4{margin:0;font-weight:800;font-variation-settings:'wdth' 110;font-size:20px;line-height:1.2;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--hivis)}
+.nos-row p{margin:0;font-size:16px}
+.hurts{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--hivis);padding:2px 8px;border-radius:3px;text-decoration:none}
+
+/* charter */
+.rules{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.rule{padding:22px 24px 0 0}
+.rule + .rule{padding-left:24px;border-left:1px solid var(--rule)}
+.rule .v{font-weight:900;font-variation-settings:'wdth' 122;font-size:44px;line-height:1;letter-spacing:-.02em}
+.rule p{font-size:15px;margin-top:10px}
+
+/* message */
+.letter{background:var(--white);border-radius:6px;padding:48px 56px;margin-top:40px;max-width:820px;box-shadow:0 1px 0 var(--rule)}
+.letter p{font-size:18px;line-height:1.65}
+.letter .the-no{font-weight:800;font-size:22px;line-height:1.4;background:linear-gradient(transparent 60%,var(--hivis) 60%);display:inline}
+.letter .to{font-size:14px;color:var(--rebar);margin-bottom:28px}
+
+/* business case */
+.money{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;align-items:start}
+.bars{margin-top:8px}
+.bar{margin-bottom:22px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar .lbl b{font-weight:900;font-variation-settings:'wdth' 120;font-size:28px}
+.bar .track{height:22px;background:var(--slab);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ink)}
+.bar.win .fill{background:var(--survey)}
+.big{font-weight:900;font-variation-settings:'wdth' 125;font-size:clamp(56px,7vw,96px);line-height:.9;letter-spacing:-.03em;color:var(--survey)}
+.assume{counter-reset:a;list-style:none;padding:0;margin:24px 0 0}
+.assume li{counter-increment:a;display:grid;grid-template-columns:36px 1fr;padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.assume li::before{content:counter(a);font-weight:900;font-variation-settings:'wdth' 125;font-size:22px;color:var(--survey)}
+
+/* kill criterion */
+.kill{margin-top:64px;background:var(--ink);color:var(--white);border-radius:6px;padding:48px 56px}
+.kill .h3{color:var(--hivis)}
+.kill-sentence{font-size:clamp(21px,2.2vw,28px);line-height:1.55;font-weight:500;max-width:34em;margin:0}
+.part{position:relative;border-bottom:3px solid var(--hivis);padding-bottom:1px;font-weight:750}
+
+/* reflections */
+.reflect{background:var(--survey);color:var(--white);padding:110px 0}
+.reflect .mod-tag .n{color:var(--hivis)}
+.reflect .mod-tag .t{color:#BCCBDA}
+.ref-grid{display:grid;grid-template-columns:1fr;gap:0}
+.ref{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:32px 0;border-top:1px solid rgba(255,255,255,.25)}
+.ref h3{margin:0;font-weight:800;font-variation-settings:'wdth' 112;font-size:20px;color:#BCCBDA}
+.ref p{margin:0;font-size:clamp(21px,2.1vw,28px);line-height:1.4;font-weight:550;max-width:30em}
+
+footer{padding:40px 0 56px;font-size:14px;color:var(--rebar)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .wrap,.strip{padding-left:22px;padding-right:22px}
+  .hero-grid,.money,.no,.nos-row,.ref{grid-template-columns:1fr;gap:24px}
+  .chain,.cols,.rules,.road{grid-template-columns:1fr}
+  .link + .link,.rule + .rule{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .mod-grid{grid-template-columns:1fr;gap:16px}
+  .mod-tag{position:static}
+  .module{padding:64px 0}
+  .letter,.kill{padding:32px 24px}
+  .kill-sentence{line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .log li{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <span>Product Leadership Certificate, final project</span>
+  <a href="https://github.com/andersontaylor10/product-leadership-final" target="_blank" rel="noopener">View the repo on GitHub</a>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="display">Meridian Foundations</h1>
+        <p class="lead">Win the job site by making field capture as easy as a text, so every report and integration Meridian already has runs on data the office can trust.</p>
+        <p class="byline"><strong>Taylor Anderson</strong>, Product Team Manager at SolidProfessor. Built across six modules, Nov 17 to Dec 8, 2026.</p>
+      </div>
+
+      <figure class="log" id="log" aria-label="A foreman's daily log, cut from 14 required fields to 4">
+        <div class="log-head"><b>Daily log</b><span class="log-count num" id="logCount" aria-live="polite">14 fields</span></div>
+        <ol>
+          <li class="cut"><span>Weather</span><span></span></li>
+          <li class="keep"><span>Work completed</span><span></span></li>
+          <li class="cut"><span>Equipment on site</span><span></span></li>
+          <li class="cut"><span>Materials delivered</span><span></span></li>
+          <li class="keep"><span>Crew on site</span><span></span></li>
+          <li class="cut"><span>Visitors</span><span></span></li>
+          <li class="cut"><span>Inspections</span><span></span></li>
+          <li class="keep"><span>Delays and issues</span><span></span></li>
+          <li class="cut"><span>Subcontractors</span><span></span></li>
+          <li class="cut"><span>Safety observations</span><span></span></li>
+          <li class="cut"><span>Schedule notes</span><span></span></li>
+          <li class="cut"><span>Cost codes</span><span></span></li>
+          <li class="cut"><span>Sign-off</span><span></span></li>
+          <li class="keep"><span>Photos</span><span></span></li>
+        </ol>
+        <figcaption class="log-foot"><span>Rock 1: keep only the 4 fields the office uses. Field names are illustrative.</span><button class="replay" id="replay" type="button">Replay</button></figcaption>
+      </figure>
+    </div>
+
+    <div class="chain" aria-label="The chain of key results">
+      <div class="link">
+        <div class="k">KR1: data comes in</div>
+        <div class="v num"><s>5%</s> 50%</div>
+        <p>Active projects with weekly mobile field entries</p>
+      </div>
+      <div class="link">
+        <div class="k">KR2: the data is clean</div>
+        <div class="v num"><s>15%</s> 7%</div>
+        <p>Field records that need manual correction in the office</p>
+      </div>
+      <div class="link">
+        <div class="k">KR3: customers stay</div>
+        <div class="v num"><s>14%</s> 8%</div>
+        <p>Annual churn among mid-size customers ($5–50M projects)</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="module" id="m1">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">1</div><div class="t">Strategy</div></div>
+    <div>
+      <h2 class="h2">Complexity where you want it. Simplicity where you need it.</h2>
+      <p class="lead">This is a data integrity play. The office feels the win, but it starts with a foreman's phone.</p>
+      <p class="measure" style="margin-top:20px"><strong>Objective:</strong> Make Meridian the most trusted source of project data, from the first field entry to the final report.</p>
+      <div class="cols">
+        <div><h3 class="h3">What winning looks like</h3><p>Contractors trust every data point in Meridian because it comes straight from the job site, captured once, clean and complete.</p></div>
+        <div><h3 class="h3">Where we play</h3><p>Mid-size and large general contractors ($5M+ projects), starting where field data enters the system: superintendents and foremen capturing photos, status and daily logs. We're leaving out small contractors and minimalist field apps, and we won't try to win on simplicity alone.</p></div>
+        <div><h3 class="h3">How we win</h3><p>Field crews get capture as easy as a text, and that clean data flows into the deep integrations, compliance and reporting that mobile-first competitors can't match, and that customers can grow into.</p></div>
+      </div>
+      <div class="no">
+        <p class="no-what">New analytics and new ERP integrations, this year.</p>
+        <p>More complexity in the office is only as good as the data feeding it, and today that data breaks at the job site. Fixing field capture makes every existing integration more valuable for every customer, from mid-size to the largest. Adding new ones would split our 10-person team before the data chain is fixed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="m2">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">2</div><div class="t">Outcome roadmap</div></div>
+    <div>
+      <h2 class="h2">Three rocks, all aimed at the job site.</h2>
+      <p class="lead">The people doing the work barely use Meridian, so the office runs on data that's late, incomplete or rebuilt from memory.</p>
+      <div class="road">
+        <div class="lane now">
+          <h3>Now</h3>
+          <p class="small">Committed this quarter. Field adoption and mobile (PM1, mobile eng, UX research).</p>
+          <ul>
+            <li><b>A 4-field daily log</b>Foremen skip the 14-field log because texting their PM is faster. We bet cutting it to the 4 fields the office uses gets them logging every week. KR1</li>
+            <li><b>Offline save and sync</b>No signal means notes written later from memory, and hours of office correction. We bet capturing on site, in the moment, means fewer fixes. KR2</li>
+            <li><b>Photo markup in Meridian</b>Crews already document with the phone camera, but the photos die in group texts. We bet marking them up in Meridian brings the evidence and its context into the record. KR1</li>
+          </ul>
+          <p class="small" style="margin:16px 0 0">Signal by end of quarter: weekly field entries from 5% toward 20%, office corrections from 15% toward 12%.</p>
+        </div>
+        <div class="lane next">
+          <h3>Next</h3>
+          <p class="small">Sequenced behind Now, each with a reason to wait.</p>
+          <ul>
+            <li><b>Data model foundation</b>No point structuring data that isn't flowing yet.</li>
+            <li><b>Fix the Procore integration</b>Repairs existing depth once field data is worth exporting.</li>
+            <li><b>RFIs from a photo and voice note</b>Extends capture once foremen use the app daily.</li>
+            <li><b>Schedule-change notifications</b>A daily reason to open the app, once there's a fast flow to land in.</li>
+            <li><b>Mid-size rollout</b>Waits until churn interviews confirm the field gap drives churn.</li>
+          </ul>
+        </div>
+        <div class="lane later">
+          <h3>Later</h3>
+          <p class="small">Unfunded bets.</p>
+          <ul>
+            <li><b>Executive dashboards</b>Built on trusted field data. The path back for the request we said no to.</li>
+            <li><b>Compliance checklists from field entries</b></li>
+            <li><b>A dedicated foreman app</b>Only if KR1 stalls below 25%.</li>
+            <li><b>A subcontractor portal</b>Once the data is clean enough to share.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nos">
+        <h3 class="h3">What we said no to</h3>
+        <div class="nos-row">
+          <div><h4>Executive dashboard with custom KPIs</h4><span class="hurts">Two renewals at risk</span></div>
+          <p>A dashboard is only as trustworthy as the data under it, and today that data breaks at the job site. Building insights on data that needs correcting puts our credibility at risk with the customers we're trying to keep. CS works with existing reports for those two accounts in the meantime.</p>
+        </div>
+        <div class="nos-row">
+          <div><h4>A separate foreman app</h4></div>
+          <p>The most expensive version of a bet we can test cheaply. A second app splits a 10-person team across two codebases and adds a sync boundary, and sync is exactly where data integrity breaks. We revisit if weekly field entries stall below 25%.</p>
+        </div>
+        <div class="nos-row">
+          <div><h4>A time-tracking module</h4></div>
+          <p>Three clients asked for it in negotiations, but it's a new office-side module that moves none of our KRs. We'd rather win those deals on clean field data than on a feature they could get anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="m3">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">3</div><div class="t">Team charter</div></div>
+    <div>
+      <h2 class="h2">Who protects the field bet.</h2>
+      <p class="lead">Enterprise sales was pulling engineers off field work to save renewals. The charter makes ownership and escalation explicit, so the bet doesn't erode one request at a time.</p>
+      <div class="cols">
+        <div><h3 class="h3">We own</h3><p>The field-capture experience: the 4-field log, offline save and sync, and photo markup. PM1 owns it with mobile engineering and UX research, measured on KR1 and KR2. The mobile engineers on the Now rocks are ring-fenced for the quarter.</p></div>
+        <div><h3 class="h3">Not ours</h3><p>Enterprise analytics, executive dashboards, ERP integrations and top-10 account requests belong to PM2. Renewal-driven asks go into PM2's backlog, never straight to field engineers.</p></div>
+        <div><h3 class="h3">Joint calls</h3><p>PM1 and PM2 both sign off before anyone moves mobile engineering off a Now rock, or changes a field data point that finance or compliance depends on.</p></div>
+      </div>
+      <div class="rules">
+        <div class="rule"><div class="v num">2 days</div><p>For PM1 and PM2 to agree before either escalates with a short written case: the ask, the KR at risk, the engineering cost.</p></div>
+        <div class="rule"><div class="v num">3 days</div><p>For the Head of Product to decide. PMs make scope calls, and the engineering lead decides how and when it gets built.</p></div>
+        <div class="rule"><div class="v num">$500K</div><p>The only exception to Now rocks holding: a named renewal above an agreed ARR threshold, closing within 60 days, announced to both teams.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="m4">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">4</div><div class="t">Stakeholder message</div></div>
+    <div>
+      <h2 class="h2">A no that holds.</h2>
+      <p class="lead">To the Enterprise sales lead, who brought the executive dashboard request with two renewals on the line.</p>
+      <div class="letter">
+        <p class="to">To: Enterprise sales lead</p>
+        <p>Two things are moving for your enterprise accounts. Fixing the Procore integration is next on PM2's roadmap, so the data your largest customers already rely on will sync correctly. And the field work we're shipping now (simpler daily logs, offline capture, photo markup) goes to every customer, including those two renewals, so the reports they already run will be built on more complete job-site data.</p>
+        <p><span class="the-no">We are not building the executive dashboard with custom KPIs this year. That's a strategy decision, not a capacity or timing one.</span></p>
+        <p>Thank you for bringing this to me early. That signal is exactly what we need from you, and I know we both want these accounts to stay. I also know this is a hard answer when two renewals are on the line, and it may make those conversations harder for you. But our committed strategy is to fix the data at the job site first, because every report and integration we have is only as good as what comes in from the field. If we split our team to chase individual feature requests, we miss the bet that makes Meridian worth renewing for every customer, these two included.</p>
+        <p style="margin:0">Here's what I'll do: this week, I'll set up a 30-minute call with each of the two accounts, with you and our UX researcher, to find out what decisions they're trying to make with that dashboard. If the answer is something our existing reports or the Procore fix can cover, PM2 and I will scope it together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="m5">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">5</div><div class="t">Business case</div></div>
+    <div>
+      <h2 class="h2">Every point of churn makes each account worth more.</h2>
+      <p class="lead">Foremen log every week, the office gets cleaner data, and mid-size contractors get value on the job site instead of leaving for mobile-first tools.</p>
+      <div class="money">
+        <div>
+          <h3 class="h3">Lifetime value of one mid-size account</h3>
+          <p class="small">About $15K a year in recurring revenue.</p>
+          <div class="bars">
+            <div class="bar"><div class="lbl"><span>At 14% churn, about 7 years</span><b class="num">$105K</b></div><div class="track"><div class="fill" style="width:57%"></div></div></div>
+            <div class="bar win"><div class="lbl"><span>At 8% churn, about 12 years</span><b class="num">$185K</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+          </div>
+          <h3 class="h3" style="margin-top:36px">What it depends on, ranked</h3>
+          <ol class="assume">
+            <li><span>Mid-size churn comes mainly from the field gap, not from price or office complexity.</span></li>
+            <li><span>Fewer fields is enough on its own to change foreman behavior, not habit, signal or nobody in the office asking.</span></li>
+            <li><span>A Standard account is worth about $15K a year, and the $5–50M segment maps to Standard.</span></li>
+          </ol>
+        </div>
+        <div>
+          <div class="big num">$360K</div>
+          <p class="h3" style="margin-top:10px">ARR protected in 12 months</p>
+          <p>Cutting Standard churn from 14% to 8% means losing 32 accounts a year instead of 56, which keeps 24 more customers.</p>
+          <p class="small">Leading indicator: 20% of active projects logging weekly by end of Q1, and 50% by end of year.</p>
+        </div>
+      </div>
+
+      <div class="kill">
+        <h3 class="h3">The kill criterion</h3>
+        <p class="small" style="color:#A9B0B6;margin-bottom:18px">Metric, threshold, deadline, consequence and who decides, in one sentence.</p>
+        <p class="kill-sentence">If <span class="part">the share of active projects logging from the field each week</span> hasn't reached <span class="part">20%, up from 5%</span> by <span class="part">March 31, 90 days after launch</span>, we <span class="part">stop simplifying the log and move its two engineers and about $50K a month to photo markup</span>, with <span class="part">the Head of Product deciding at the Q1 review</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflect" id="m6">
+  <div class="wrap mod-grid">
+    <div class="mod-tag"><div class="n">6</div><div class="t">What I learned</div></div>
+    <div class="ref-grid">
+      <div class="ref"><h3>Friction</h3><p>The hardest part was building the expected return without enough data. In our own business we rarely have every number we'd need. I worked through it by starting from what I knew for certain and building out from there with best guesses I could defend.</p></div>
+      <div class="ref"><h3>What I'll keep doing</h3><p>I'm going to keep pushing for hard nos and kill criteria on everything we plan, and make them just as obvious and ready as the work we're saying yes to.</p></div>
+      <div class="ref"><h3>Aha moment</h3><p>The kill criterion. I hadn't realized how powerful it is to decide up front what would make us stop. The roadmap views clicked for me too. They gave me a clearer way to think about the roadmaps we already have and who each one is really for.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Taylor Anderson, Product Leadership Certificate, Product School, December 2026</span>
+    <a href="https://github.com/andersontaylor10/product-leadership-final" target="_blank" rel="noopener">github.com/andersontaylor10/product-leadership-final</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var log=document.getElementById('log'), count=document.getElementById('logCount'), btn=document.getElementById('replay');
+  var cuts=[].slice.call(log.querySelectorAll('li.cut'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timers=[];
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    log.classList.remove('done');
+    cuts.forEach(function(li){li.style.textDecorationLine='none';});
+    count.textContent='14 fields';
+  }
+  function run(){
+    reset();
+    if(reduce){cuts.forEach(function(li){li.style.textDecorationLine='';});log.classList.add('done');count.textContent='4 fields';return;}
+    var n=14;
+    cuts.forEach(function(li,i){
+      timers.push(setTimeout(function(){li.style.textDecorationLine='';n--;count.textContent=n+' fields';},700+i*170));
+    });
+    timers.push(setTimeout(function(){log.classList.add('done');},700+cuts.length*170+300));
+  }
+  btn.addEventListener('click',run);
+  run();
+})();
+</script>
+</body>
+</html>
